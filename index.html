@@ -565,10 +565,9 @@ function makeCard(m,sb,name,inPage){
     var rule=function(Y,col){ x.save(); x.globalAlpha=.28; x.strokeStyle=col; x.lineWidth=2; x.beginPath(); x.moveTo(pad,Y); x.lineTo(W-pad,Y); x.stroke(); x.restore(); };
     // ── 카드는 메인 컬러 한 가지만: 위(이름·컬러·유형·키워드), 아래(성향 설명 3줄) ──
     x.fillStyle="#fff";
-    LS(-.6); x.globalAlpha=.92; fitFont(x,name+"님의 V",inner-300,44,26,"500",B); x.fillText(name+"님의 V",pad,170); x.globalAlpha=1;
-    x.textAlign="right"; LS(4); x.font="700 36px "+D; x.fillText(m.c,W-pad,170); x.textAlign="left";
-    LS(-4); fitFont(x,m.k,inner,160,80,"700",D); x.fillText(m.k,pad,340);
-    LS(-1); fitFont(x,CK[m.k],inner,80,44,"700",B); x.fillText(CK[m.k],pad,444);
+    x.textAlign="right"; LS(3); x.font="600 34px "+D; x.fillText(m.c,W-pad,196); x.textAlign="left";
+    LS(-2); fitFont(x,m.k,inner-250,116,70,"600",D); x.fillText(m.k,pad,196);
+    LS(-1); fitFont(x,CK[m.k],inner,76,44,"700",B); x.fillText(CK[m.k],pad,292);
     var ln=CL[m.k]; LS(-1);
     for(var i=0;i<ln.length;i++){ fitFont(x,ln[i],inner,72,40,"500",B); x.fillText(ln[i],pad,H-112-(ln.length-1-i)*112); }
     LS(0); x.restore();
