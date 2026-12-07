@@ -578,8 +578,9 @@ function makeCard(m,sb,name,inPage){
     var LS=function(px){ if("letterSpacing" in x) x.letterSpacing=px+"px"; };
     // 영문은 Helvetica, 국문은 Pretendard (D 스택: Helvetica 우선, 한글 글리프는 Pretendard로 대체)
     var px0=128;
-    x.textAlign="right"; LS(-1.5); x.font="500 72px "+D; x.fillText(m.c,W-px0,231); x.textAlign="left";
     LS(-3); fitFont(x,m.k,inner-330,112,70,"500",D); x.fillText(m.k,px0,231);
+    var asL=x.measureText(m.k).actualBoundingBoxAscent;
+    x.textAlign="right"; LS(-1.5); x.font="500 72px "+D; var asR=x.measureText(m.c).actualBoundingBoxAscent; x.fillText(m.c,W-px0,231-(asL-asR)); x.textAlign="left";
     LS(-1.5); x.font="600 72px "+D; x.fillText(CK[m.k],px0,371);
     var ln=CL[m.k]; LS(-1.5); x.font="400 72px "+D;
     for(var i=0;i<ln.length;i++){ x.fillText(ln[i],px0,1229+i*135); }
